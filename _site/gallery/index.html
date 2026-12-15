@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+     <meta charset="UTF-8">
+      <meta name="viewport"
+           content="width=device-width,
+           user-scalable=no,
+           initial-scale=1.0,
+           maximum-scale=1.0,
+           minimum-scale=1.0">
+     <meta http-equiv="X-UA-Compatible"
+           content="ie=edge">
+     <title></title>
+     <link rel="stylesheet" href="css/styles.css">
+     <script type="module" src="js/is-land.js"></script>
+
+</head>
+<body>
+<nav class="navbar">
+  <a href="index.html">Home</a>
+  <a href="guide.html">Guide</a>
+  <a href="gallery-auto.html">Gallery</a>
+  <a href="https://www.zotero.org/groups/6650820/physical_media_and_digital_ownership/library" target="_blank" rel="noopener noreferrer">Zotero</a>
+</nav>
+
+    <style>
+  .filters button.on {
+    font-weight: bold;
+    text-decoration: underline;
+  }
+
+  .topic img {
+    max-width: 14rem;
+    margin: 0.5rem;
+  }
+</style>
+<script type="module" src="../js/is-land.js"></script>
+<is-land on:visible>
+<div id="gallery" v-scope="{ active: 'all' }">
+  <div class="filters">
+    <button @click="active = 'all'" :class="{ on: active === 'all' }" :aria-pressed="active === 'all'">All</button>
+    <button @click="active = 'tech'" :class="{ on: active === 'tech' }" :aria-pressed="active === 'tech'">Tech</button>
+    <button @click="active = 'media'" :class="{ on: active === 'media' }" :aria-pressed="active === 'media'">Media</button>
+    <button @click="active = 'stores'" :class="{ on: active === 'stores' }" :aria-pressed="active === 'stores'">Stores</button>
+  </div>
+  <section class="topic" v-show="active === 'all' || active === 'tech'">
+    <h3>Tech</h3>
+    <img src="../img/tech/cdplayer.jpg" alt="Silver and black CD player stereo system">
+    <img src="../img/tech/dvdburner.jpg" alt="External silver DVD burner drive standing upright">
+  </section>
+  <section class="topic" v-show="active === 'all' || active === 'media'">
+    <h3>Media</h3>
+    <img src="../img/media/cds.jpg" alt="Tall stack of CD jewel cases on a stand">
+    <img src="../img/media/shelf.jpg" alt="Bookcase filled with physical media and collectibles">
+  </section>
+  <section class="topic" v-show="active === 'all' || active === 'stores'">
+    <h3>Stores</h3>
+    <img src="../img/stores/exchange.jpg" alt="Storefront of The Exchange entertainment shop">
+    <img src="../img/stores/vincent.jpg" alt="Exterior storefront of St. Vincent de Paul thrift store">
+  </section>
+</div>
+<template data-island>
+  <script type="module">
+    import { createApp } from '../js/petite-vue.js'
+    createApp().mount('#gallery')
+  </script>
+</template>
+</is-land>
+
+
+
+
+<footer style="background-color: #ffffff; color: #1111118f; border: 2px solid #000000; padding: 1rem; margin-top: 2rem;">
+  <div style="margin-bottom: 0.75rem;">
+    <strong>Page last updated:</strong>
+    
+      <time class="fmt-date" datetime="2026-12-14T11:02:20-05:00">2026-12-14T11:02:20-05:00</time>
+    
+    &middot;
+    <strong>Site last built:</strong>
+    <time class="fmt-date" datetime="2026-12-15T19:45:44.158Z">2026-12-15T19:45:44.158Z</time>
+  </div>
+
+  <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem;">
+    <p style="margin: 0;">
+      <a href="https://github.io" style="color: #0056b3;">Physical Media and Digital Ownership</a> © 2026 by <a href="https://github.com" style="color: #0056b3;">Tessa Daley</a> is licensed under <a href="https://creativecommons.org" style="color: #0056b3;">Creative Commons Attribution-NonCommercial-NoDerivatives 4.0 International</a><img src="https://creativecommons.org" alt="" style="max-width: 1em;max-height:1em;margin-left: .2em;"><img src="https://creativecommons.org" alt="" style="max-width: 1em;max-height:1em;margin-left: .2em;"><img src="https://creativecommons.org" alt="" style="max-width: 1em;max-height:1em;margin-left: .2em;"><img src="https://creativecommons.org" alt="" style="max-width: 1em;max-height:1em;margin-left: .2em;">
+    </p>
+    <img src="img/badge.svg" alt="AI Badge" style="height: 28px; width: auto;">
+
+    <body>Used for troubleshooting purposes</body>
+  </div>
+</footer>
+
+<is-land on:visible>
+  <template data-island>
+    <script type="module">
+      const fmt = new Intl.DateTimeFormat(undefined, {
+        dateStyle: "medium",
+        timeStyle: "short"
+      });
+      document.querySelectorAll("time.fmt-date").forEach((el) => {
+        el.textContent = fmt.format(new Date(el.getAttribute("datetime")));
+      });
+    </script>
+  </template>
+</is-land>
+
+
+</body>
+</html>
